@@ -1,7 +1,7 @@
 <template>
   <div class="chat-container">
     <div class="chat-header">
-      <h1>🤖 DeepSeek AI 助手</h1>
+      <h1> DeepSeek AI 助手</h1>
       <p>你好！我是DeepSeek，有什么可以帮你的？</p>
     </div>
     
