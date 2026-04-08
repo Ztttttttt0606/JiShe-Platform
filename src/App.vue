@@ -1,81 +1,75 @@
 <template>
-  <div>
-    <!-- 测试区域 -->
-    <div class="test-container">
-      <h1>🔧 古建筑可视化平台 - 开发中</h1>
-      
-      <div class="test-panel">
-        <h2>DeepSeek API 测试</h2>
-        <div class="button-group">
-          <button @click="testAPI('应县木塔有多高？')">测试：应县木塔有多高？</button>
-          <button @click="testAPI('什么是斗拱？')">测试：什么是斗拱？</button>
-          <button @click="testAPI('今天天气怎么样？')">测试：违规问题</button>
-        </div>
-        <div class="custom-question">
-          <input v-model="customQuestion" placeholder="输入你的问题..." />
-          <button @click="testAPI(customQuestion)">提问</button>
-        </div>
-        <div class="result-box">
-          <strong>回答：</strong><br/>
-          <div v-if="loading">🤔 AI正在思考中...</div>
-          <div v-else>{{ result }}</div>
-        </div>
-      </div>
-    </div>
-
-    <!-- AI 悬浮框 -->
-    <AIChatBox />
+  <div id="app">
+    <HomePage v-if="currentPage === 'home'" />
+    <TowerPage v-else-if="currentPage === 'tower'" />
+    <AiChatBox v-else-if="currentPage === 'chat'" />
   </div>
 </template>
 
-<script setup>
-import { ref } from 'vue'
-import { askDeepSeek } from '@/api/deepseek.js'
-import AIChatBox from '@/components/AIChatBox.vue'
+<script>
+import HomePage from './components/HomePage.vue';
+import TowerPage from './components/TowerPage.vue';
+import AiChatBox from './components/AiChatBox.vue';
 
-const result = ref('点击按钮测试')
-const loading = ref(false)
-const customQuestion = ref('')
-
-async function testAPI(question) {
-  if (!question) return
-  loading.value = true
-  result.value = '请求中...'
-  const answer = await askDeepSeek(question)
-  result.value = answer
-  loading.value = false
-}
+export default {
+  name: 'App',
+  components: {
+    HomePage,
+    TowerPage,
+    AiChatBox
+  },
+  data() {
+    return {
+      currentPage: 'chat' // 默认显示问答页
+    };
+  },
+  mounted() {
+    // 监听路由变化
+    window.addEventListener('hashchange', this.handleHashChange);
+    // 初始化页面
+    this.handleHashChange();
+  },
+  methods: {
+    handleHashChange() {
+      const hash = window.location.hash.substring(1);
+      if (hash === 'tower') {
+        this.currentPage = 'tower';
+      } else if (hash === 'chat') {
+        this.currentPage = 'chat';
+      } else if (hash === 'home') {
+        this.currentPage = 'home';
+      } else {
+        this.currentPage = 'chat';
+      }
+    }
+  }
+};
 </script>
 
-<style scoped>
-.test-container {
-  max-width: 800px;
-  margin: 50px auto;
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  min-height: 100vh;
+}
+
+#app {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
   padding: 20px;
-  font-family: 'Microsoft YaHei', sans-serif;
 }
-h1 { text-align: center; color: #2c3e50; }
-.test-panel {
-  background: #f5f5f5;
-  border-radius: 12px;
-  padding: 30px;
-  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-}
-.button-group { display: flex; gap: 10px; flex-wrap: wrap; margin: 15px 0; }
-button {
-  background: #42b983;
-  color: white;
-  border: none;
-  padding: 8px 16px;
-  border-radius: 6px;
-  cursor: pointer;
-}
-input { width: 70%; padding: 8px; margin-right: 10px; border: 1px solid #ddd; border-radius: 6px; }
-.result-box {
-  background: white;
-  border-radius: 8px;
-  padding: 20px;
-  margin-top: 20px;
-  min-height: 100px;
+
+@media (max-width: 768px) {
+  #app {
+    padding: 0;
+  }
 }
 </style>

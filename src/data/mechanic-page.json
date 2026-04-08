@@ -1,0 +1,26 @@
+{
+  "buttons": {
+    "static": "静力分析",
+    "earthquake": "抗震演示",
+    "wind": "抗风演示"
+  },
+  "tabs": {
+    "common": "8度多遇地震",
+    "rare": "8度罕遇地震"
+  },
+  "legend": {
+    "title": "应力图例 (MPa)",
+    "items": [
+      { "color": "#0000FF", "value": "0", "level": "极安全" },
+      { "color": "#00FF00", "value": "1", "level": "安全" },
+      { "color": "#FFFF00", "value": "2", "level": "注意" },
+      { "color": "#FF8000", "value": "3", "level": "警告" },
+      { "color": "#FF0000", "value": "5", "level": "危险" }
+    ]
+  },
+  "tips": {
+    "hover": "🖱️ 鼠标悬停部件查看详细应力数据",
+    "play": "▶️ 点击播放按钮观看地震/风振动画",
+    "reset": "🔄 点击重置按钮恢复原始状态"
+  }
+}
