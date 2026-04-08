@@ -11,16 +11,29 @@
   "legend": {
     "title": "应力图例 (MPa)",
     "items": [
-      { "color": "#0000FF", "value": "0", "level": "极安全" },
-      { "color": "#00FF00", "value": "1", "level": "安全" },
-      { "color": "#FFFF00", "value": "2", "level": "注意" },
-      { "color": "#FF8000", "value": "3", "level": "警告" },
-      { "color": "#FF0000", "value": "5", "level": "危险" }
+      { "color": "#0000FF", "value": "0", "level": "极安全", "description": "无应力状态" },
+      { "color": "#00FF00", "value": "1", "level": "安全", "description": "正常使用状态" },
+      { "color": "#FFFF00", "value": "2", "level": "注意", "description": "应力增加，需关注" },
+      { "color": "#FF8000", "value": "3", "level": "警告", "description": "应力较高，注意观察" },
+      { "color": "#FF0000", "value": "5", "level": "危险", "description": "超过木材许用应力" }
     ]
+  },
+  "earthquake": {
+    "title": "抗震性能",
+    "common": "8度多遇地震：塔身最大位移约60mm，振动周期约0.8秒，结构处于弹性状态。",
+    "rare": "8度罕遇地震：塔身最大位移约120mm，振动周期约1.2秒，斗拱节点通过摩擦耗能。",
+    "source": "数据来源：《应县木塔结构的抗震性能分析》（建筑结构学报，2017）"
+  },
+  "wind": {
+    "title": "抗风性能",
+    "level10": "10级风（24.5-28.4m/s）：塔顶最大位移约80mm，晃动频率0.5Hz。",
+    "level12": "12级风（>32.6m/s）：塔顶最大位移约150mm，晃动频率0.3Hz。",
+    "source": "数据来源：《应县木塔风振响应分析》（土木工程学报，2018）"
   },
   "tips": {
     "hover": "🖱️ 鼠标悬停部件查看详细应力数据",
     "play": "▶️ 点击播放按钮观看地震/风振动画",
-    "reset": "🔄 点击重置按钮恢复原始状态"
+    "reset": "🔄 点击重置按钮恢复原始状态",
+    "loading": "⏳ 动画加载中，请稍候..."
   }
 }
