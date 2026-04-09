@@ -12,7 +12,7 @@
           :key="point.name"
           :class="['map-point', { 'highlighted': point.name === '应县木塔', 'disabled': point.disabled }]"
           :style="{ left: point.lng + '%', top: point.lat + '%' }"
-          @click="navigateTo(point.link)"
+          @click="navigateTo(point)"
         >
           <div class="point-tooltip">
             <h3>{{ point.name }}</h3>
@@ -24,13 +24,13 @@
     
     <div class="stats-container">
       <div class="stat-card">
-        <h3>古建筑分类统计</h3>
+        <h3>{{ roseChart.title }}</h3>
         <div class="rose-chart">
           <!-- 这里可以添加玫瑰图 -->
         </div>
       </div>
       <div class="stat-card">
-        <h3>古建筑朝代分布</h3>
+        <h3>{{ barChart.title }}</h3>
         <div class="bar-chart">
           <!-- 这里可以添加柱状图 -->
         </div>
@@ -63,111 +63,26 @@
 </template>
 
 <script>
+import homeData from '../data/home-data.json';
+
 export default {
   name: 'HomePage',
   data() {
     return {
-      mapPoints: [
-        {
-          name: "应县木塔",
-          lng: 113.18,
-          lat: 39.57,
-          link: "/tower",
-          description: "世界现存最高最古老纯木结构楼阁式建筑"
-        },
-        {
-          name: "佛光寺",
-          lng: 113.45,
-          lat: 38.87,
-          link: "#",
-          disabled: true,
-          description: "唐代建筑，暂未开放"
-        },
-        {
-          name: "南禅寺",
-          lng: 113.55,
-          lat: 38.89,
-          link: "#",
-          disabled: true,
-          description: "唐代建筑，暂未开放"
-        }
-      ],
-      highlights: [
-        {
-          title: "总高度",
-          value: "67.31米",
-          icon: "📏",
-          description: "相当于20层楼高"
-        },
-        {
-          title: "建造年代",
-          value: "966年",
-          icon: "📅",
-          description: "建于1056年（辽代）"
-        },
-        {
-          title: "结构特点",
-          value: "纯木结构",
-          icon: "🪵",
-          description: "无钉无铆，全靠榫卯"
-        },
-        {
-          title: "斗拱种类",
-          value: "54种",
-          icon: "🏯",
-          description: "共480朵斗拱"
-        }
-      ],
-      timeline: [
-        {
-          year: "1056年",
-          event: "应县木塔始建",
-          description: "辽代清宁二年，由田和尚奉敕募建"
-        },
-        {
-          year: "1195年",
-          event: "第一次大修",
-          description: "金代明昌六年"
-        },
-        {
-          year: "1320年",
-          event: "第二次大修",
-          description: "元代延祐七年"
-        },
-        {
-          year: "1508年",
-          event: "第三次大修",
-          description: "明代正德三年"
-        },
-        {
-          year: "1724年",
-          event: "第四次大修",
-          description: "清代雍正二年"
-        },
-        {
-          year: "1866年",
-          event: "第五次大修",
-          description: "清代同治五年"
-        },
-        {
-          year: "1933年",
-          event: "梁思成考察",
-          description: "中国营造学社发现并测绘"
-        },
-        {
-          year: "1961年",
-          event: "首批全国重点文物保护单位",
-          description: "国务院公布"
-        }
-      ]
+      mapPoints: homeData.mapPoints,
+      roseChart: homeData.roseChart,
+      barChart: homeData.barChart,
+      highlights: homeData.highlights,
+      timeline: homeData.timeline
     };
   },
   methods: {
-    navigateTo(link) {
-      if (link !== '#') {
-        // 实现路由跳转
-        window.location.hash = link.substring(1);
-      }
+    navigateTo(point) {
+      if (point.disabled) return;
+      const link = point.link;
+      if (!link || link === '#') return;
+      const hash = link.startsWith('/') ? link.slice(1) : link.replace(/^#/, '');
+      window.location.hash = hash;
     }
   }
 };

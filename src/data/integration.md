@@ -7,7 +7,7 @@
 | `structure-descriptions.json` | 结构部件文案 | 部件ID: pillar-1-1, beam-2-1 等 |
 | `decoration-descriptions.json` | 装饰工艺文案 | 板块: paint, carving 等 |
 | `home-data.json` | 首页数据 | 地图点位、图表数据 |
-| `mechanic-page.json` | 力学页文案 | 图例、按钮、说明 |
+| `mechanics-page.json` | 力学页文案 | 图例、按钮、说明 |
 | `tips.json` | 全站提示语 | 按页面分类 |
 | `faq.json` | AI常见问题 | 快捷回复 |
 
